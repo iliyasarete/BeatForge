@@ -1,5 +1,10 @@
 # 🎛️ BeatForge — Browser Music Studio
 
+<div align="center">
+<img src="assets/demo.svg" alt="BeatForge — animated demo" width="100%"/>
+</div>
+
+
 > A real music studio with **zero audio files** — every sound is synthesized live by the Web Audio API.
 
 **▶ Live demo:** https://iliyasarete.github.io/BeatForge/
