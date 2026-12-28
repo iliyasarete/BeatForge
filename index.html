@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BeatForge — Browser Music Studio</title><meta name="description" content="A full WebAudio studio in your browser: 16-step drum sequencer, playable piano synth, live visualizer and WAV/WebM recording. No samples, all synthesized.">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎛️</text></svg>"></head>
+<body>
+<header><div class="logo">🎛️ Beat<span>Forge</span></div><span class="badge">WebAudio · 100% synthesized live</span></header>
+<main>
+<section class="hero"><h1>Make a beat.<br><em>Right here.</em></h1><p>No samples, no downloads — every drum and note is synthesized in real time with the Web Audio API. Tap the grid, press play, record your jam.</p></section>
+<canvas id="viz" width="900" height="150"></canvas>
+
+<section class="card">
+<div class="transport">
+<button id="playBtn" class="play">▶ PLAY</button>
+<label>BPM <b id="bpmTxt">124</b><input type="range" id="bpm" min="60" max="200" value="124"></label>
+<label>Volume <input type="range" id="vol" min="0" max="100" value="80"></label>
+<div class="presets"><span class="muted">Preset:</span>
+<button class="preset" data-preset="house">🏠 House</button><button class="preset" data-preset="trap">🔥 Trap</button>
+<button class="preset" data-preset="chill">🌙 Chill</button><button class="preset" data-preset="rock">🎸 Rock</button>
+<button class="preset ghostp" id="clearBtn">Clear</button><button class="preset ghostp" id="randomBtn">🎲 Random</button></div>
+</div>
+<div id="sequencer"></div>
+<p class="muted center">Click pads to toggle steps · click a track name to preview its sound · spacebar = play/pause</p>
+</section>
+
+<section class="card">
+<div class="row between"><h3>🎹 Piano Synth</h3>
+<div><span class="muted">Wave:</span> <select id="wave"><option value="sawtooth" selected>Sawtooth</option><option value="square">Square</option><option value="triangle">Triangle</option><option value="sine">Sine (soft)</option></select>
+<span class="muted">Keyboard: A W S E D F T G Y H U J K…</span></div></div>
+<div id="piano"></div>
+</section>
+
+<section class="card">
+<h3>⏺️ Record your jam</h3><p class="muted">Records everything playing (sequencer + piano) and downloads it as audio you can share.</p>
+<div class="row"><button id="recBtn" class="rec">⏺ Start recording</button><span id="recTime" class="muted"></span><a id="recLink" class="hidden dl">⬇️ Download recording</a></div>
+</section>
+
+<section class="card how"><h3>🧪 What's happening under the hood?</h3>
+<div class="steps"><div><b>🥁 Synthesized drums</b><p>Kick = sine pitch-drop 150→40Hz. Snare/hats = filtered noise bursts. Zero audio files.</p></div>
+<div><b>🎹 Oscillator synth</b><p>Real-time oscillators through a gain envelope + analyser for the visualizer.</p></div>
+<div><b>⏱️ Sample-accurate timing</b><p>Look-ahead scheduler (25ms timer, 100ms schedule window) — no jittery playback.</p></div>
+<div><b>⏺️ MediaStream recorder</b><p>Audio routed to a MediaStreamDestination and captured with MediaRecorder.</p></div></div></section>
+</main>
+<footer>Made with ❤️ by <a href="https://github.com/iliyasarete" target="_blank">@iliyasarete</a> · BeatForge · MIT · Headphones recommended 🎧</footer>
+<div id="toast"></div><script src="script.js"></script></body></html>
